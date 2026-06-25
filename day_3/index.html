@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            
+            display:flex;
+            margin: 10px;
+            gap: 20px;
+            background-color: red;
+            border: 5px solid black;
+            padding: 20px;
+        }
+        
+    </style>
+    
+
+</head>
+<body>
+    <p>Javascript Demo</p>
+    <button onclick="surprise()">click for surprise</button>
+
+    <script>
+        function surprise(){
+            alert("Hiiiii.......")
+        }
+    </script>
+    <div class="container">
+        <button onclick="addition()">click for addition</button>
+        <button onclick="subtraction()">click for subtraction</button>
+        <button onclick="multiplication()">click for multiplication</button>
+        <button onclick="division()">click for division</button>
+        <script>
+            function addition(){
+                alert("addition of 10 and 2:" +(10+2))
+            }
+            function subtraction(){
+                alert(10-2)
+            }
+            function multiplication(){
+                alert(10*2)
+            }
+            function division(){
+                alert(10/2)
+            }
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+
+.box1{
+		background: yellow;
+		color: black;
+		text-align: left;
+		padding:2px;
+		border: 5px solid black;
+		margin:2px;
+		width:220px;
+		height:180px;
+
+	}
+.box2{
+		background: white;
+		color: black;
+		text-align: left;
+		padding:2px;
+		border: 5px solid black;
+		margin-left:1120px;
+		width:220px;
+		height:180px;
+	}
+.box3{
+		background: red;
+		color: black;
+		text-align: left;
+		padding:2px;
+		border: 5px solid black;
+		margin:2px;
+		width:220px;
+		height:180px;
+	}

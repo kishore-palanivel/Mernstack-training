@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P. Kishore | Portfolio</title>
+    <!-- Google Fonts for Modern, Clean Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           RESET & GENERAL STYLES
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8fafc;
+            /* Soft slate background */
+            color: #334155;
+            /* Slate grey for professional readability */
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ==========================================
+           NAVIGATION BAR WITH SUBTLE BORDER
+           ========================================== */
+        nav {
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(119, 30, 30, 0.642);
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 25px;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            color: #0f172a;
+            text-decoration: none;
+            font-size: 1.3rem;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #0f172a;
+            /* Professional dark slate hover */
+        }
+
+        /* ==========================================
+           SUBTLE ELEGANT HEADER
+           ========================================== */
+        header {
+            /* Muted, professional slate gradient background */
+            background: linear-gradient(135deg, #ffa6a3, #334155);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 50px 40px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.05);
+            text-align: center;
+        }
+
+        .header-info h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-info h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #f1f5f9;
+            opacity: 0.95;
+        }
+
+        .header-info .college {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+            color: #cbd5e1;
+        }
+
+        .contact-flex {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-item {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .contact-item a {
+            color: #ffffff;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            transition: opacity 0.2s ease;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.8;
+        }
+
+        /* ==========================================
+           SECTIONS & CARDS WITH SUBTLE SLATE ACCENTS
+           ========================================== */
+        section {
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 35px;
+            margin-bottom: 35px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);
+            position: relative;
+            overflow: hidden;
+            border-top: 3px solid #94a3b8;
+            /* Unified subtle accent border */
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        /* ==========================================
+           CAREER OBJECTIVE
+           ========================================== */
+        .objective-text {
+            color: #475569;
+            font-size: 1.02rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* ==========================================
+           EDUCATION SECTION (SUBTLE TABLE)
+           ========================================== */
+        .education-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .education-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        .education-table th {
+            background-color: #f8fafc;
+            /* Soft grey header */
+            color: #334155;
+            /* Slate-700 text */
+            font-weight: 700;
+            padding: 14px 18px;
+            font-size: 0.92rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .education-table td {
+            padding: 18px;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: #475569;
+        }
+
+        .education-table tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .institution-name {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .grade-highlight {
+            font-weight: 600;
+            color: #334155;
+            background-color: #f1f5f9;
+            /* Muted grey badge */
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            display: inline-block;
+        }
+
+        /* ==========================================
+           TECHNICAL SKILLS SECTION (SUBTLE BADGES)
+           ========================================== */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .skill-badge {
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-2px);
+            background-color: #e2e8f0;
+            color: #0f172a;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        /* ==========================================
+           PROJECTS SECTION (SUBTLE CARDS)
+           ========================================== */
+        .project-card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 25px;
+            transition: all 0.2s ease;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #64748b;
+            /* Unified subtle left border */
+        }
+
+        .project-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .project-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .project-duration {
+            font-size: 0.85rem;
+            color: #475569;
+            font-weight: 600;
+            background-color: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+
+        .tech-tag {
+            background-color: #f8fafc;
+            color: #475569;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .project-description {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* ==========================================
+           IMPLANT TRAINING (SUBTLE STYLE)
+           ========================================== */
+        .training-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #64748b;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .training-company {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .training-title {
+            font-size: 0.98rem;
+            color: #475569;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: inline-block;
+            background-color: #e2e8f0;
+            padding: 3px 10px;
+            border-radius: 4px;
+        }
+
+        .training-desc {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ==========================================
+           TWO COLUMN LAYOUT FOR ACTIVITIES & TRAITS
+           ========================================== */
+        .two-column-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1.2fr;
+            gap: 25px;
+        }
+
+        @media(max-width: 768px) {
+            .two-column-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .custom-list {
+            list-style: none;
+        }
+
+        .custom-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .custom-list li::before {
+            content: "•";
+            color: #64748b;
+            /* Unified subtle grey bullet */
+            font-weight: bold;
+            font-size: 1.3rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* Traits badging in subtle pills */
+        .traits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .trait-item {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .trait-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #64748b;
+        }
+
+        /* ==========================================
+           CONTACT & FEEDBACK FORM
+           ========================================== */
+        .feedback-form {
+            margin-top: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #0f172a;
+            outline: none;
+            transition: all 0.2s ease;
+            background-color: #ffffff;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #475569;
+            /* Slate border on focus */
+            box-shadow: 0 0 0 4px rgba(71, 85, 105, 0.1);
+        }
+
+        button.btn-submit {
+            background: #1e293b;
+            /* Dark slate button */
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        button.btn-submit:hover {
+            transform: translateY(-1px);
+            background-color: #0f172a;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 50px;
+            border-top: 2px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.88rem;
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">P. Kishore</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#activities">Activities</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Header / Hero Section -->
+        <header id="about">
+            <div class="header-info">
+                <h1>P. Kishore</h1>
+                <h2>Electronics & Communication Engineering Student</h2>
+                <div class="college">Kongu Engineering College, Erode (Batch of 2028)</div>
+
+                <div class="contact-flex">
+                    <div class="contact-item">
+                        Address: 4/632, Kattukottagai, Vairichettypalayam, Thuraiyur, Trichy - 621012
+                    </div>
+                    <div class="contact-item">
+                        Phone: 9342544056
+                    </div>
+                    <div class="contact-item">
+                        Email: <a href="mailto:p.kishore578@gmail.com">p.kishore578@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        LinkedIn: <a href="https://www.linkedin.com/in/kishore-palanivel-716701326/"
+                            target="_blank">Kishore Palanivel</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Career Objective Section -->
+        <section class="sec-objective">
+            <h2 class="section-title">Career Objective</h2>
+            <p class="objective-text">
+                Passionate Electronics and Communication Engineering student seeking an opportunity to apply my
+                technical knowledge and skills in a challenging and growth-oriented environment. Interested in Embedded
+                Systems, VLSI Design, and low-level programming, with a strong foundation in C programming, digital
+                electronics, FPGA design, and microcontroller-based systems. Eager to contribute to innovative projects,
+                gain hands-on industry experience, and continuously enhance my technical and professional skills while
+                contributing to organizational success.
+            </p>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="sec-education">
+            <h2 class="section-title">Academic Qualification</h2>
+            <div class="education-table-wrapper">
+                <table class="education-table">
+                    <thead>
+                        <tr>
+                            <th>Degree / Course</th>
+                            <th>Institution</th>
+                            <th>Board / University</th>
+                            <th>Year of Passing</th>
+                            <th>Percentage / CGPA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="institution-name">B.E - ECE</td>
+                            <td>Kongu Engineering College, Erode</td>
+                            <td>Anna University</td>
+                            <td>2028</td>
+                            <td><span class="grade-highlight">9.34 CGPA</span></td>
+                        </tr>
+                        <tr>
+                            <td class="institution-name">HSC (Class XII)</td>
+                            <td>Kongunadu Matric Higher Secondary School, Namakkal</td>
+                            <td>State Board</td>
+                            <td>2024</td>
+                            <td><span class="grade-highlight">93.2 %</span></td>
+                        </tr>
+                        <tr>
+                            <td class="institution-name">SSLC (Class X)</td>
+                            <td>Kongunadu Matric Higher Secondary School, Namakkal</td>
+                            <td>State Board</td>
+                            <td>2022</td>
+                            <td><span class="grade-highlight">93.2 %</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="sec-skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <!-- Group 1: Coding & Programming (Coral/Red Badges) -->
+                <span class="skill-badge skill-code">C</span>
+                <span class="skill-badge skill-code">Python</span>
+                <span class="skill-badge skill-code">Java</span>
+                <span class="skill-badge skill-code">Embedded C</span>
+                <span class="skill-badge skill-code">Data Structures</span>
+
+                <!-- Group 2: Hardware & Embedded (Blue/Indigo Badges) -->
+                <span class="skill-badge skill-hardware">Verilog HDL</span>
+                <span class="skill-badge skill-hardware">ESP32</span>
+                <span class="skill-badge skill-hardware">Arduino Uno</span>
+                <span class="skill-badge skill-hardware">FPGA Design</span>
+                <span class="skill-badge skill-hardware">Microcontroller Programming</span>
+                <span class="skill-badge skill-hardware">Microprocessors and Microcontrollers</span>
+
+                <!-- Group 3: Systems & Tools (Green Badges) -->
+                <span class="skill-badge skill-tools">IoT Development</span>
+                <span class="skill-badge skill-tools">Sensor Interfacing</span>
+                <span class="skill-badge skill-tools">Arduino IoT Cloud</span>
+                <span class="skill-badge skill-tools">Xilinx Vivado</span>
+                <span class="skill-badge skill-tools">Arduino IDE</span>
+
+                <!-- Group 4: Advanced ECE Topics (Purple/Pink Badges) -->
+                <span class="skill-badge skill-advanced">Embedded Systems</span>
+                <span class="skill-badge skill-advanced">VLSI Design</span>
+                <span class="skill-badge skill-advanced">Digital Electronics</span>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="sec-projects">
+            <h2 class="section-title">Academic Projects</h2>
+
+            <!-- Project 1 -->
+            <div class="project-card project-card-1">
+                <div class="project-header">
+                    <h3 class="project-title">Smart Home Automation System</h3>
+                    <span class="project-duration">June 2025 - July 2025</span>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">ESP32</span>
+                    <span class="tech-tag">Arduino IoT Cloud</span>
+                    <span class="tech-tag">Relay Module</span>
+                    <span class="tech-tag">Google Assistant</span>
+                    <span class="tech-tag">ACS712 Sensor</span>
+                </div>
+                <p class="project-description">
+                    Developed a smart home automation system using ESP32 for remote control of electrical appliances
+                    through Arduino IoT Cloud and Google Assistant. Integrated a current sensor for power monitoring and
+                    fault detection. Enabled real-time control and monitoring to improve user convenience and energy
+                    management.
+                </p>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card project-card-2">
+                <div class="project-header">
+                    <h3 class="project-title">Smart Security System with Normal and Pro Modes</h3>
+                    <span class="project-duration">October 2025 - November 2025</span>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">Arduino Uno</span>
+                    <span class="tech-tag">PIR Sensor</span>
+                    <span class="tech-tag">GSM Module</span>
+                    <span class="tech-tag">Buzzer</span>
+                    <span class="tech-tag">Embedded C</span>
+                </div>
+                <p class="project-description">
+                    Designed a PIR sensor-based smart security system with two operating modes. Normal Mode activates a
+                    local alarm upon motion detection, while Pro Mode sends SMS alerts using a GSM module. The system
+                    provides real-time intrusion detection and enhanced security monitoring.
+                </p>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card project-card-3">
+                <div class="project-header">
+                    <h3 class="project-title">FPGA-Based Reconfigurable System</h3>
+                    <span class="project-duration">March 2026 - April 2026</span>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">FPGA</span>
+                    <span class="tech-tag">Verilog HDL</span>
+                    <span class="tech-tag">Xilinx Vivado</span>
+                </div>
+                <p class="project-description">
+                    Designed and implemented digital circuits on an FPGA using Verilog HDL. Performed simulation,
+                    synthesis, and hardware testing using Xilinx Vivado. Demonstrated hardware reconfigurability by
+                    modifying system functionality through programmable logic without changing the physical hardware.
+                </p>
+            </div>
+        </section>
+
+        <!-- Implant Training Section -->
+        <section class="sec-training">
+            <h2 class="section-title">Implant Training</h2>
+            <div class="training-card">
+                <h3 class="training-company">Greencold Refrigeration</h3>
+                <div class="training-title">Industrial Refrigeration Systems</div>
+                <p class="training-desc">
+                    Completed implant training in industrial refrigeration and cold storage technologies. Gained
+                    exposure to the design, operation, and maintenance of refrigeration systems, including cold rooms,
+                    blast freezers, and chillers. Learned about refrigeration components, energy-efficient cooling
+                    solutions, and industrial applications through practical observation and industry interaction.
+                </p>
+            </div>
+        </section>
+
+        <!-- Two Column Layout for Activities, Personality Traits, Extra-Curricular -->
+        <div class="two-column-grid">
+
+            <!-- Left Column: Co-Curricular -->
+            <div class="grid-column">
+                <section id="activities" class="sec-activities" style="height: calc(100% - 35px); margin-bottom: 35px;">
+                    <h2 class="section-title">Co-Curricular Activities</h2>
+                    <ul class="custom-list">
+                        <li>Winner, KEC Mini Hackathon.</li>
+                        <li>Winner, IEEE Infinity 2.0.</li>
+                        <li>Qualified for Round 2 of the 1-TOPS Program.</li>
+                        <li>Participated in multiple hackathons and technical competitions.</li>
+                        <li>Presented technical papers at inter-college events and symposiums.</li>
+                        <li>Completed ASIC Design using Cadence training program.</li>
+                        <li>Completed Embedded C Programming for Arduino and IoT Applications course.</li>
+                        <li>Completed VLSI Design Course conducted by HCLTech.</li>
+                        <li>Participated in technical workshops and certification programs related to FPGA Design,
+                            Embedded Systems, IoT, and Digital Electronics.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Right Column: Traits & Extra-Curricular -->
+            <div class="grid-column">
+                <!-- Personality Traits -->
+                <section class="sec-traits" style="margin-bottom: 35px;">
+                    <h2 class="section-title">Personality Traits</h2>
+                    <div class="traits-list">
+                        <div class="trait-item">
+                            <div class="trait-dot"></div> Hands-on learner
+                        </div>
+                        <div class="trait-item">
+                            <div class="trait-dot"></div> Curious
+                        </div>
+                        <div class="trait-item">
+                            <div class="trait-dot"></div> Persistent
+                        </div>
+                        <div class="trait-item">
+                            <div class="trait-dot"></div> Technology Enthusiast
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Extra-Curricular -->
+                <section class="sec-extra" style="margin-bottom: 0;">
+                    <h2 class="section-title">Extra-Curricular</h2>
+                    <p style="font-size: 0.95rem; color: #1e293b; margin-bottom: 12px; font-weight: 700;">
+                        Active Volunteer, National Service Scheme (NSS)
+                    </p>
+                    <ul class="custom-list" style="font-size: 0.92rem;">
+                        <li>Participated in community service, awareness campaigns, and social welfare activities.</li>
+                        <li>Developed leadership, teamwork, and organizational skills through volunteer initiatives.
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+        </div>
+
+        <!-- Contact Section -->
+        <section id="contact" class="sec-contact" style="margin-top: 35px;">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="feedback-form">
+                <form action="#" method="POST" onsubmit="alert('Thank you for your feedback!'); return false;">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Your email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" placeholder="Write your message or feedback here..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 P. Kishore | Designed with a Vibrant Academic Aesthetic</p>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 5px;">Built using semantic HTML and custom,
+                colorful CSS.</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

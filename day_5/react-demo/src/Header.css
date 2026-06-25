@@ -1,0 +1,12 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.header-box{
+    background-color: burlywood;
+    color: white;
+    text-align: center;
+}
+.header-box h1{
+    color: red;
+}

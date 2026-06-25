@@ -1,0 +1,17 @@
+*{margin:0; padding:0;}
+
+.main{
+	background:black;
+	color:white;
+	font-size: 30px;
+	display:flex;
+	justify-content:space-between;
+}
+.main:hover{ color:red;}
+.nav u1{
+	display:flex;
+	justify-content: space-between;
+	align-items: center;
+	list-style: none;
+	gap:20px;
+}

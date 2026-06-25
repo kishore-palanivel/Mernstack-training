@@ -1,0 +1,10 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+#description{
+    background-color: beige;
+    color: coral;
+    padding: 50px;
+    border: 5px solid black;
+}
